@@ -36,10 +36,16 @@ jobs:
             APP_DIR=/home/carioxtech/cariox
             cd "$APP_DIR"
 
+            # public/index.php stays in git but is never deployed: the server keeps its own copy
+            KEEP_INDEX="$HOME/.deploy-keep-index.php"
+            if [ -f public/index.php ]; then cp public/index.php "$KEEP_INDEX"; fi
+
             # These files are rebuilt on the server from live content; drop local copies so the pull never conflicts
-            git checkout -- public/sitemap.xml public/llms.txt 2>/dev/null || true
+            git checkout -- public/sitemap.xml public/llms.txt public/index.php 2>/dev/null || true
             git pull --ff-only origin main
             echo "Deployed commit: $(git log -1 --format='%h %s')"
+
+            if [ -f "$KEEP_INDEX" ]; then cp "$KEEP_INDEX" public/index.php && echo "Kept the server's public/index.php"; fi
 
             # cPanel puts Composer in different places depending on the server
             COMPOSER=$(command -v composer || ls /opt/cpanel/composer/bin/composer 2>/dev/null || true)
