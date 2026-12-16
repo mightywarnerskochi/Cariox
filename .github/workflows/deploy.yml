@@ -2,6 +2,19 @@ name: Deploy to cPanel
 
 on:
   workflow_dispatch:
+    inputs:
+      composer_install:
+        description: 'Composer install (PHP packages)'
+        type: boolean
+        default: true
+      migrate:
+        description: 'Run database migrations'
+        type: boolean
+        default: true
+      clear_cache:
+        description: 'Clear caches and rebuild sitemap'
+        type: boolean
+        default: true
 
 # One deploy at a time
 concurrency:
@@ -51,14 +64,27 @@ jobs:
               echo "Kept the server's public/index.php"
             fi
 
-            # cPanel puts Composer in different places depending on the server
-            COMPOSER=$(command -v composer || ls /opt/cpanel/composer/bin/composer 2>/dev/null || true)
-            if [ -z "$COMPOSER" ]; then
-              curl -sS https://getcomposer.org/installer | php -- --install-dir="$HOME" --filename=composer.phar
-              COMPOSER="php $HOME/composer.phar"
+            if [ "${{ inputs.composer_install }}" = "true" ]; then
+              # cPanel puts Composer in different places depending on the server
+              COMPOSER=$(command -v composer || ls /opt/cpanel/composer/bin/composer 2>/dev/null || true)
+              if [ -z "$COMPOSER" ]; then
+                curl -sS https://getcomposer.org/installer | php -- --install-dir="$HOME" --filename=composer.phar
+                COMPOSER="php $HOME/composer.phar"
+              fi
+              $COMPOSER install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+            else
+              echo "Skipped: composer install"
             fi
-            $COMPOSER install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 
-            php artisan migrate --force
-            php artisan optimize:clear
-            php artisan sitemap:generate
+            if [ "${{ inputs.migrate }}" = "true" ]; then
+              php artisan migrate --force
+            else
+              echo "Skipped: migrations"
+            fi
+
+            if [ "${{ inputs.clear_cache }}" = "true" ]; then
+              php artisan optimize:clear
+              php artisan sitemap:generate
+            else
+              echo "Skipped: cache clear"
+            fi
