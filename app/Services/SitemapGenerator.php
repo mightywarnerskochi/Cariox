@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\CanonicalUrl;
 use App\Models\Blog;
 use App\Models\Category;
 use App\Models\Product;
@@ -36,7 +37,7 @@ class SitemapGenerator
      */
     public function generate(): int
     {
-        $urls = $this->collectUrls();
+        $urls = CanonicalUrl::using(fn () => $this->collectUrls());
         File::put(self::path(), $this->toXml($urls));
 
         return count($urls);

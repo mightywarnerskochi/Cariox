@@ -18,7 +18,7 @@
                         <p class="title" id="downloadBrochureFormLabel" style="margin-bottom:5px;">Complete Form to Download</p>
                         <p style="font-size: 14px; color: #666; margin-bottom: 20px;">Fill up the form and download brochure</p>
 
-                        <form id="downloadBrochureFormValidation" action="{{ route('brochure.download') }}" method="post" enctype="multipart/form-data"
+                        <form id="downloadBrochureFormValidation" action="{{ route('brochure.download') }}" method="post" data-validate enctype="multipart/form-data"
                             class="d-flex flex-wrap justify-content-between" novalidate>
                             @csrf
                             @include('website.partials.spam-guard')

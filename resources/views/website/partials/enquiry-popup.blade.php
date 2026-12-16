@@ -54,7 +54,7 @@
                             </div>
 
                             <div class="formGroup col-12">
-                                <textarea id="message_enquiry" name="message" placeholder="Message" rows="6"></textarea>
+                                <textarea id="message_enquiry" name="message" placeholder="Message" rows="6" required data-required-message="Please enter your message"></textarea>
                             </div>
 
                             <div class="d-flex buttonGroup p-0 w-100">

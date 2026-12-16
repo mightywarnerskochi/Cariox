@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="inner-vector">
-    <picture><img src="{{ asset('assets/images/inner/inner-vector.png') }}" alt="Privacy & Policy"></picture>
+    <picture><img src="{{ asset('assets/images/inner/inner-vector.png') }}" alt="Privacy Policy"></picture>
 </div>
 <section class="inner-banner legal-banner">
     <div class="container-ctn w-100">

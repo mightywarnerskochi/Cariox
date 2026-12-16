@@ -105,7 +105,7 @@
         <div class="container-ctn">
             <div>
                 <p>
-                    Copyright © {{ date('Y') }} Cariox. All Rights Reserved Design by :
+                    Copyright © {{ date('Y') }} Cariox. All Rights Reserved. Designed by
                     <a href="https://mightywarner.ae/" target="_blank">Mighty Warners Technology</a>
                 </p>
                 @if (\App\Rules\Recaptcha::enabled())
@@ -128,7 +128,7 @@
                 <li><a href="{{ url('terms-and-conditions') }}">Terms & Conditions</a></li>
                 @endif
                 @if($hasPrivacy)
-                <li><a href="{{ url('privacy-policy') }}">Privacy & Policy</a></li>
+                <li><a href="{{ url('privacy-policy') }}">Privacy Policy</a></li>
                 @endif
             </ul>
             @endif
@@ -173,9 +173,14 @@
                     </ul>
                 </li>
                 <li><a href="{{ url('services') }}">Services</a></li>
+                <li><a href="{{ url('blogs') }}">Blogs</a></li>
                 <li><a href="{{ url('contact') }}">Contact</a></li>
             </ul>
         </nav>
+        {{-- Same enquiry popup as the desktop header button --}}
+        <button type="button" class="btn btn-gradient w-100 mt-4" data-bs-dismiss="offcanvas" data-bs-toggle="modal" data-bs-target="#siteGeneralEnquiryForm">
+            {{ $globalHeaderLink->title ?? 'Request a Quote' }}
+        </button>
     </div>
 </div>
 
