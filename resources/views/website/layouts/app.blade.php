@@ -124,6 +124,53 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
+@error('g-recaptcha-response')
+    <div id="recaptchaError" role="alert" style="position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 99999; max-width: 90%; padding: 12px 40px 12px 16px; border-radius: 6px; background: #fee2e2; color: #991b1b; font-size: 0.9rem; box-shadow: 0 4px 12px rgba(0,0,0,.15);">
+        {{ $message }}
+        <button type="button" aria-label="Close" onclick="this.parentElement.remove()" style="position: absolute; right: 10px; top: 8px; background: none; border: none; font-size: 1.1rem; color: inherit; cursor: pointer;">&times;</button>
+    </div>
+@enderror
+
+@if (\App\Rules\Recaptcha::enabled())
+<script src="https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha.site_key') }}"></script>
+@endif
+<script>
+    // Returns a promise with a fresh reCAPTCHA v3 token ('' when reCAPTCHA is not configured).
+    window.getRecaptchaToken = function (action) {
+        if (typeof grecaptcha === 'undefined') return Promise.resolve('');
+        return new Promise(function (resolve, reject) {
+            grecaptcha.ready(function () {
+                grecaptcha.execute(@json(config('services.recaptcha.site_key')), { action: action }).then(resolve, reject);
+            });
+        });
+    };
+
+    // Normal (non-AJAX) forms marked with data-recaptcha="action" get a token added on submit.
+    document.addEventListener('submit', function (e) {
+        var form = e.target;
+        if (!form.matches || !form.matches('form[data-recaptcha]') || form.dataset.recaptchaReady === '1') return;
+        e.preventDefault();
+
+        var buttons = form.querySelectorAll('[type="submit"]');
+        buttons.forEach(function (b) { b.disabled = true; });
+
+        window.getRecaptchaToken(form.dataset.recaptcha).then(function (token) {
+            var input = form.querySelector('input[name="g-recaptcha-response"]');
+            if (!input) {
+                input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = 'g-recaptcha-response';
+                form.appendChild(input);
+            }
+            input.value = token;
+            form.dataset.recaptchaReady = '1';
+            form.submit();
+        }).catch(function () {
+            buttons.forEach(function (b) { b.disabled = false; });
+            alert('Could not verify reCAPTCHA. Please try again.');
+        });
+    }, true);
+</script>
 @stack('scripts')
 </body>
 </html>

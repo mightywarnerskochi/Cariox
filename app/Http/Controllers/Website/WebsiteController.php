@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Website;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Rules\Recaptcha;
 
 use App\Models\HomeBannerContent;
 use App\Models\HomeBannerMedia;
@@ -203,6 +204,7 @@ class WebsiteController extends Controller
     public function storeContact(Request $request)
     {
         $validated = $request->validate([
+            'g-recaptcha-response' => [new Recaptcha('contact')],
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'phone' => 'required|string|max:50',
@@ -227,6 +229,7 @@ class WebsiteController extends Controller
     public function submitEnquiry(Request $request)
     {
         $validated = $request->validate([
+            'g-recaptcha-response' => [new Recaptcha('enquiry')],
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'phone_number' => 'required|string|max:50',
@@ -269,6 +272,7 @@ class WebsiteController extends Controller
     public function downloadBrochure(Request $request)
     {
         $validated = $request->validate([
+            'g-recaptcha-response' => [new Recaptcha('brochure')],
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'phone_number' => 'required|string|max:50',

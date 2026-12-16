@@ -46,7 +46,7 @@ $page_desc = 'Get in touch with Cariox Technologies for industrial coding, inspe
                         </div>
                     @endif
 
-                    <form id="contactPageForm" class="contact-page__form" action="{{ route('contact.submit') }}" method="POST">
+                    <form id="contactPageForm" class="contact-page__form" action="{{ route('contact.submit') }}" method="POST" data-recaptcha="contact">
                         @csrf
                         <div class="formGroup">
                             <input type="text" name="name" placeholder="Name" value="{{ old('name') }}">

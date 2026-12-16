@@ -17,7 +17,7 @@
 
                         <p class="title" id="siteEnquiryFormLabel">Quick Contact</p>
 
-                        <form id="siteEnquiryFormValidation" action="{{ route('enquiry-submit') }}" method="post" enctype="multipart/form-data"
+                        <form id="siteEnquiryFormValidation" action="{{ route('enquiry-submit') }}" method="post" data-recaptcha="enquiry" enctype="multipart/form-data"
                             class="d-flex flex-wrap justify-content-between" novalidate>
                             @csrf
                             <input type="hidden" name="form_type" value="product">

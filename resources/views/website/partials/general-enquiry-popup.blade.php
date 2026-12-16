@@ -17,7 +17,7 @@
 
                         <p class="title" id="siteGeneralEnquiryFormLabel">General Enquiry</p>
 
-                        <form id="siteGeneralEnquiryFormValidation" action="{{ route('enquiry-submit') }}" method="post" enctype="multipart/form-data"
+                        <form id="siteGeneralEnquiryFormValidation" action="{{ route('enquiry-submit') }}" method="post" data-recaptcha="enquiry" enctype="multipart/form-data"
                             class="d-flex flex-wrap justify-content-between" novalidate>
                             @csrf
                             <input type="hidden" name="form_type" value="general">
