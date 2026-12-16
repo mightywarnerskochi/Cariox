@@ -84,11 +84,12 @@ $(document).ready(function() {
         let originalText = $btn.text();
         
         $btn.text('Processing...').prop('disabled', true);
-        
+
+        window.getRecaptchaToken('brochure').catch(function () { return ''; }).then(function (token) {
         $.ajax({
             url: $form.attr('action'),
             method: 'POST',
-            data: $form.serialize(),
+            data: $form.serialize() + '&' + $.param({ 'g-recaptcha-response': token }),
             success: function(response) {
                 if (response.success && response.file_url) {
                     // Trigger download
@@ -118,6 +119,7 @@ $(document).ready(function() {
                 }
                 $btn.text(originalText).prop('disabled', false);
             }
+        });
         });
     });
 });

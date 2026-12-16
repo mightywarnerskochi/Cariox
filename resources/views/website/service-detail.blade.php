@@ -105,7 +105,7 @@ $page_desc = '';
                         </div>
                     @endif
 
-                    <form action="{{ route('enquiry-submit') }}" method="POST" class="sidebar-enquire-form">
+                    <form action="{{ route('enquiry-submit') }}" method="POST" class="sidebar-enquire-form" data-recaptcha="enquiry">
                         @csrf
                         <input type="hidden" name="form_type" value="Service Detail">
                         <input type="hidden" name="service_id" value="{{ $service->id }}">

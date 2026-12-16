@@ -61,7 +61,7 @@
 
                         <div class="footer-cariox-newsletter d-flex align-items-center">
                             <label for="footer-email" class="m-0">Newsletter</label>
-                            <form action="{{ url('/newsletter/subscribe') }}" method="post" class="newsletter-form">
+                            <form action="{{ url('/newsletter/subscribe') }}" method="post" class="newsletter-form" data-recaptcha="newsletter">
                                 @csrf
                                 <input type="email" id="footer-email" placeholder="Enter email address" name="email" required>
                                 <button type="submit" aria-label="Subscribe">

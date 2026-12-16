@@ -17,6 +17,12 @@ use Illuminate\Support\Facades\Log;
  */
 class Recaptcha implements ValidationRule
 {
+    /**
+     * Run even when the field is missing or empty, so a request that leaves
+     * out the token is rejected instead of skipping the check.
+     */
+    public bool $implicit = true;
+
     public function __construct(protected ?string $action = null)
     {
     }
