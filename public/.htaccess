@@ -5,6 +5,25 @@
 
     RewriteEngine On
 
+    # --- Security: answered by Apache before PHP starts ---
+
+    # Hidden files and folders (.env, .git, .htpasswd ...), except .well-known (SSL renewal)
+    RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+
+    # Never execute scripts from the uploads folder (public/storage)
+    RewriteRule ^storage/.*\.(php\d?|phtml|phar|pl|py|cgi|sh|asp|aspx|jsp)$ - [F,L,NC]
+
+    # Backup, config, log and database files
+    RewriteRule \.(sql|bak|old|orig|swp|log|ini|env|dist|lock|ya?ml)$ - [F,L,NC]
+
+    # Known attack tools
+    RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|nmap|masscan|acunetix|netsparker|wpscan|dirbuster|gobuster|nuclei|zgrab|havij|w3af|jorgee) [NC]
+    RewriteRule .* - [F,L]
+
+    # Only methods the site uses
+    RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK|CONNECT|DEBUG)$ [NC]
+    RewriteRule .* - [F,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -22,4 +41,13 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+</IfModule>
+
+# Don't list folder contents or reveal the Apache version
+Options -Indexes
+ServerSignature Off
+
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
 </IfModule>

@@ -20,6 +20,28 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Use the real visitor IP when behind a proxy/CDN (see TRUSTED_PROXIES in config/security.php)
+        if ($proxies = config('security.firewall.trusted_proxies')) {
+            \Illuminate\Http\Middleware\TrustProxies::at($proxies === '*' ? '*' : array_map('trim', explode(',', $proxies)));
+        }
+
+        // Public form submissions per IP (contact, enquiry, brochure, newsletter)
+        \Illuminate\Support\Facades\RateLimiter::for('forms', function (\Illuminate\Http\Request $request) {
+            $message = 'Too many submissions from your connection. Please wait a few minutes and try again.';
+            $respond = function (\Illuminate\Http\Request $request, array $headers) use ($message) {
+                app(\App\Services\Firewall::class)->strike($request->ip(), 'form rate limit exceeded');
+
+                return $request->expectsJson()
+                    ? response()->json(['success' => false, 'errors' => ['form' => [$message]]], 429, $headers)
+                    : back()->withErrors(['form' => $message])->withInput();
+            };
+
+            return [
+                \Illuminate\Cache\RateLimiting\Limit::perMinute(config('security.spam.per_minute', 5))->by('m:' . $request->ip())->response($respond),
+                \Illuminate\Cache\RateLimiting\Limit::perDay(config('security.spam.per_day', 30))->by('d:' . $request->ip())->response($respond),
+            ];
+        });
+
         // Keep sitemap.xml and llms.txt in sync with the content that appears in them
         foreach ([\App\Models\Product::class, \App\Models\Category::class, \App\Models\Service::class, \App\Models\Blog::class] as $model) {
             $model::saved(fn () => \App\Services\SeoFileSync::queue());

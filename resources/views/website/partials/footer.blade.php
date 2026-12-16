@@ -28,8 +28,31 @@
                             @endforeach
                         </ul>
                     </div>
-                    @foreach($globalContacts->take(3) as $contact)
-                    <div class="footer-cariox-contact">
+                    @php $footerContacts = $globalContacts->take(3); @endphp
+                    @if($footerContacts->count() === 1)
+                    {{-- Only one office: let it use the free width and set address beside phone/email --}}
+                    <style>
+                        @media (min-width: 992px) {
+                            .footer-cariox .footer-cariox-contact--single {
+                                flex: 1 1 0;
+                                min-width: 0;
+                                display: grid;
+                                grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+                                column-gap: clamp(24px, 3vw, 56px);
+                                align-content: start;
+                            }
+                            .footer-cariox .footer-cariox-contact--single > span { grid-column: 1 / -1; }
+                            .footer-cariox .footer-cariox-contact--single > .contact-line:first-of-type {
+                                grid-column: 1;
+                                grid-row: 2 / span 2;
+                                align-self: start;
+                            }
+                            .footer-cariox .footer-cariox-contact--single > .contact-line:not(:first-of-type) { grid-column: 2; }
+                        }
+                    </style>
+                    @endif
+                    @foreach($footerContacts as $contact)
+                    <div class="footer-cariox-contact {{ $footerContacts->count() === 1 ? 'footer-cariox-contact--single' : '' }}">
                         <span>{{ $contact->country }}</span>
                         <div class="contact-line">
                             <img src="{{ asset('assets/images/icons/ion_location-outline.png') }}" width="16" height="16" alt="">
@@ -63,6 +86,7 @@
                             <label for="footer-email" class="m-0">Newsletter</label>
                             <form action="{{ url('/newsletter/subscribe') }}" method="post" class="newsletter-form" data-recaptcha="newsletter">
                                 @csrf
+                                @include('website.partials.spam-guard')
                                 <input type="email" id="footer-email" placeholder="Enter email address" name="email" required>
                                 <button type="submit" aria-label="Subscribe">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -79,10 +103,20 @@
     </div>
     <div class="footer-cariox-copyright">
         <div class="container-ctn">
-            <p>
-                Copyright © {{ date('Y') }} Cariox. All Rights Reserved Design by :
-                <a href="https://mightywarner.ae/" target="_blank">Mighty Warners Technology</a>
-            </p>
+            <div>
+                <p>
+                    Copyright © {{ date('Y') }} Cariox. All Rights Reserved Design by :
+                    <a href="https://mightywarner.ae/" target="_blank">Mighty Warners Technology</a>
+                </p>
+                @if (\App\Rules\Recaptcha::enabled())
+                    {{-- Required by Google when the reCAPTCHA badge is hidden --}}
+                    <p class="recaptcha-notice" style="font-size: 12px; opacity: .75; margin: 6px 0 0;">
+                        This site is protected by reCAPTCHA and the Google
+                        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="display: inline; font-size: inherit;">Privacy Policy</a> and
+                        <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="display: inline; font-size: inherit;">Terms of Service</a> apply.
+                    </p>
+                @endif
+            </div>
             <!-- {!! $siteSetting->copyright !!} -->
             @php
                 $hasTerms = !empty(trim(strip_tags($siteSetting->terms_conditions)));

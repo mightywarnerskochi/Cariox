@@ -20,6 +20,7 @@
                         <form id="siteGeneralEnquiryFormValidation" action="{{ route('enquiry-submit') }}" method="post" data-recaptcha="enquiry" enctype="multipart/form-data"
                             class="d-flex flex-wrap justify-content-between" novalidate>
                             @csrf
+                            @include('website.partials.spam-guard')
                             <input type="hidden" name="form_type" value="general">
                             <div class="formGroup col--6">
                                 <input type="text" id="name_general" name="name" placeholder="Name" autocomplete="name"

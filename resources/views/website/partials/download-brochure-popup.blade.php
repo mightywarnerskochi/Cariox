@@ -21,6 +21,7 @@
                         <form id="downloadBrochureFormValidation" action="{{ route('brochure.download') }}" method="post" enctype="multipart/form-data"
                             class="d-flex flex-wrap justify-content-between" novalidate>
                             @csrf
+                            @include('website.partials.spam-guard')
                             <input type="hidden" name="product_name" id="brochure_product_name" value="{{ $product->product_title ?? '' }}">
                             <input type="hidden" name="brochure" id="brochure_file_path" value="{{ $product->brochure ?? '' }}">
                             <div class="formGroup col--6">
