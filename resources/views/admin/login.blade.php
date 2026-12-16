@@ -171,9 +171,14 @@
             <p>Welcome back! Please sign in to continue.</p>
         </div>
 
-        <form action="{{ route('admin.login') }}" method="POST">
+        <form action="{{ route('admin.login') }}" method="POST" id="loginForm">
             @csrf
-            
+            <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
+
+            @error('g-recaptcha-response')
+                <span class="error-message" style="margin-bottom: 1rem;">{{ $message }}</span>
+            @enderror
+
             <div class="form-group">
                 <label for="email">Email Address</label>
                 <input type="email" name="email" id="email" class="form-control" value="{{ old('email') }}" required autofocus placeholder="name@company.com">
@@ -228,5 +233,37 @@
             }
         });
     </script>
+
+    @if (\App\Rules\Recaptcha::enabled())
+        <script src="https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha.site_key') }}"></script>
+        <script>
+            (function () {
+                const form = document.getElementById('loginForm');
+                const siteKey = @json(config('services.recaptcha.site_key'));
+                let submitting = false;
+
+                form.addEventListener('submit', function (e) {
+                    if (submitting) return;
+                    e.preventDefault();
+                    if (!form.reportValidity()) return;
+
+                    const button = form.querySelector('.btn-submit');
+                    button.disabled = true;
+
+                    // Tokens expire after 2 minutes, so fetch one at submit time.
+                    grecaptcha.ready(function () {
+                        grecaptcha.execute(siteKey, { action: 'login' }).then(function (token) {
+                            document.getElementById('g-recaptcha-response').value = token;
+                            submitting = true;
+                            form.submit();
+                        }).catch(function () {
+                            button.disabled = false;
+                            alert('Could not verify reCAPTCHA. Please try again.');
+                        });
+                    });
+                });
+            })();
+        </script>
+    @endif
 </body>
 </html>
