@@ -107,6 +107,7 @@ $page_desc = '';
 
                     <form action="{{ route('enquiry-submit') }}" method="POST" class="sidebar-enquire-form" data-recaptcha="enquiry">
                         @csrf
+                        @include('website.partials.spam-guard')
                         <input type="hidden" name="form_type" value="Service Detail">
                         <input type="hidden" name="service_id" value="{{ $service->id }}">
                         

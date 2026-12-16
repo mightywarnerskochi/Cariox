@@ -48,6 +48,7 @@ $page_desc = 'Get in touch with Cariox Technologies for industrial coding, inspe
 
                     <form id="contactPageForm" class="contact-page__form" action="{{ route('contact.submit') }}" method="POST" data-recaptcha="contact">
                         @csrf
+                        @include('website.partials.spam-guard')
                         <div class="formGroup">
                             <input type="text" name="name" placeholder="Name" value="{{ old('name') }}">
                             @error('name')

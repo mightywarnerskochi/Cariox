@@ -124,14 +124,17 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-@error('g-recaptcha-response')
+@php $formError = $errors->first('g-recaptcha-response') ?: $errors->first('form'); @endphp
+@if ($formError)
     <div id="recaptchaError" role="alert" style="position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 99999; max-width: 90%; padding: 12px 40px 12px 16px; border-radius: 6px; background: #fee2e2; color: #991b1b; font-size: 0.9rem; box-shadow: 0 4px 12px rgba(0,0,0,.15);">
-        {{ $message }}
+        {{ $formError }}
         <button type="button" aria-label="Close" onclick="this.parentElement.remove()" style="position: absolute; right: 10px; top: 8px; background: none; border: none; font-size: 1.1rem; color: inherit; cursor: pointer;">&times;</button>
     </div>
-@enderror
+@endif
 
 @if (\App\Rules\Recaptcha::enabled())
+{{-- Badge hidden; the notice Google requires instead is in the footer --}}
+<style>.grecaptcha-badge { visibility: hidden !important; }</style>
 <script src="https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha.site_key') }}"></script>
 @endif
 <script>

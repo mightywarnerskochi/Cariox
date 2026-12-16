@@ -14,7 +14,14 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Firewall runs before everything else; security headers go on every response.
+        $middleware->prepend(\App\Http\Middleware\Firewall::class);
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
         $middleware->append(\App\Http\Middleware\HandleSeoRedirects::class);
+
+        $middleware->alias([
+            'spam.guard' => \App\Http\Middleware\SpamGuard::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

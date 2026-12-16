@@ -65,6 +65,15 @@ return [
             'replace_placeholders' => true,
         ],
 
+        // Firewall blocks, bans and dropped spam (storage/logs/security-YYYY-MM-DD.log)
+        'security' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/security.log'),
+            'level' => 'debug',
+            'days' => 30,
+            'replace_placeholders' => true,
+        ],
+
         'daily' => [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),

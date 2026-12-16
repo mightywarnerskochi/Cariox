@@ -20,6 +20,7 @@
                         <form id="siteEnquiryFormValidation" action="{{ route('enquiry-submit') }}" method="post" data-recaptcha="enquiry" enctype="multipart/form-data"
                             class="d-flex flex-wrap justify-content-between" novalidate>
                             @csrf
+                            @include('website.partials.spam-guard')
                             <input type="hidden" name="form_type" value="product">
                             <input type="hidden" name="product_id" id="product_id_enquiry" value="{{ $product->id ?? '' }}">
                             
