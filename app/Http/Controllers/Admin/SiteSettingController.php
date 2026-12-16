@@ -27,6 +27,14 @@ class SiteSettingController extends Controller
             'favicon' => 'nullable|image|mimes:ico,png,jpg|max:1024',
             'company_name' => 'nullable|string|max:255',
             'official_email' => 'nullable|email|max:255',
+            'notification_emails' => ['nullable', 'string', 'max:1000', function ($attribute, $value, $fail) {
+                foreach (preg_split('/[,;\s]+/', $value, -1, PREG_SPLIT_NO_EMPTY) as $email) {
+                    if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                        $fail("\"{$email}\" is not a valid email address.");
+                        return;
+                    }
+                }
+            }],
             'official_phone' => 'nullable|string|max:50',
             'official_whatsapp' => 'nullable|string|max:50',
             'copyright' => 'nullable|string|max:255',
@@ -44,6 +52,12 @@ class SiteSettingController extends Controller
         ]);
 
         $data = $request->except(['logo', 'footer_logo', 'favicon']);
+
+        // Store recipients as a clean "a@x.com, b@y.com" list
+        if ($request->has('notification_emails')) {
+            $emails = preg_split('/[,;\s]+/', (string) $request->notification_emails, -1, PREG_SPLIT_NO_EMPTY);
+            $data['notification_emails'] = $emails ? implode(', ', array_unique($emails)) : null;
+        }
 
         // Handle Logo
         // Stored first; the file it replaces is removed once the record is saved

@@ -33,6 +33,12 @@
                         <label>Official WhatsApp Number</label>
                         <input type="text" name="official_whatsapp" class="form-control" value="{{ old('official_whatsapp', $settings->official_whatsapp) }}" placeholder="+971 54 586 4310">
                     </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Form Notification Email(s)</label>
+                        <input type="text" name="notification_emails" class="form-control" value="{{ old('notification_emails', $settings->notification_emails) }}" placeholder="sales@example.com, info@example.com">
+                        <small style="display: block; margin-top: 0.25rem; color: #64748b; font-size: 0.8rem;">Contact, enquiry and brochure form submissions are emailed to these addresses. Separate multiple addresses with commas. Leave empty to turn off emails.</small>
+                        @error('notification_emails') <span style="color:red; font-size: 0.8rem; display: block; margin-top: 0.25rem;">{{ $message }}</span> @enderror
+                    </div>
                 </div>
             </div>
         </div>
