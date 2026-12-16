@@ -48,7 +48,7 @@ $page_desc = '';
                 </div>
                 <div class="content">
                     <h2>{{ $firstBlog->title }}</h2>
-                    <p>{{ Str::limit(strip_tags($firstBlog->detailed_description), 200) }}</p>
+                    <p>{{ Str::limit(Str::squish(html_entity_decode(strip_tags(preg_replace('/<[^>]+>/', ' $0', $firstBlog->detailed_description)), ENT_QUOTES | ENT_HTML5, 'UTF-8')), 200) }}</p>
                 </div>
                 <div class="action-footer">
                     <div class="meta-info">

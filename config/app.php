@@ -55,6 +55,13 @@ return [
     'url' => env('APP_URL', 'http://localhost'),
 
     /*
+    | Public domain used for links in sitemap.xml, llms.txt and robots.txt,
+    | so files generated on a local machine never point at 127.0.0.1.
+    */
+
+    'canonical_url' => env('CANONICAL_URL', 'https://carioxtech.com'),
+
+    /*
     |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------

@@ -149,7 +149,7 @@ $page_desc = '';
                                     </picture>
                                 @else
                                     <!-- Video Slide with Interaction -->
-                                    <video class="banner-slide-video" muted playsinline loop preload="auto" poster="{{ $item->thumbnail_path ? Storage::url($item->thumbnail_path) : '' }}">
+                                    <video class="banner-slide-video" muted playsinline loop preload="{{ $loop->first ? 'metadata' : 'none' }}" poster="{{ $item->thumbnail_path ? Storage::url($item->thumbnail_path) : '' }}">
                                         <source src="{{ Storage::url($item->file_path) }}" type="video/mp4">
                                     </video>
                                 @endif
@@ -157,7 +157,7 @@ $page_desc = '';
                             @endforeach
                         @else
                             <div class="banner-media-slide" data-type="video">
-                                <video class="banner-slide-video" muted playsinline loop preload="auto" poster="{{ asset('assets/images/home/banner/video-poster.jpg') }}">
+                                <video class="banner-slide-video" muted playsinline loop preload="metadata" poster="{{ asset('assets/images/home/banner/video-poster.jpg') }}">
                                     <source src="{{ asset('assets/video/video.mp4') }}" type="video/mp4">
                                 </video>
                             </div>
@@ -262,7 +262,7 @@ $page_desc = '';
                 <div class="special-service-card {{ $colors[$index % count($colors)] }}">
                     <div class="card-content">
                         <h3>{{ $service->name }}</h3>
-                        <p>{{ Str::limit(strip_tags($service->home_description), 100) }}</p>
+                        <p>{{ Str::limit(Str::squish(html_entity_decode(strip_tags(preg_replace('/<[^>]+>/', ' $0', $service->home_description)), ENT_QUOTES | ENT_HTML5, 'UTF-8')), 100) }}</p>
                     </div>
                     <span class="card-number" aria-hidden="true">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
                     <div class="card-graphic card-graphic-{{ $index + 1 }}">

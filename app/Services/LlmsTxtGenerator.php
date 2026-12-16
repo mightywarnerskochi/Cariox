@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\CanonicalUrl;
 use App\Models\Blog;
 use App\Models\Category;
 use App\Models\PageMetadata;
@@ -39,7 +40,7 @@ class LlmsTxtGenerator
      */
     public function generate(): int
     {
-        [$block, $count] = $this->buildBlock();
+        [$block, $count] = CanonicalUrl::using(fn () => $this->buildBlock());
         $wrapped = self::START_MARKER . "\n" . $block . self::END_MARKER;
 
         $existing = File::exists(self::path()) ? File::get(self::path()) : null;

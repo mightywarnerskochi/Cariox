@@ -50,19 +50,19 @@ $page_desc = 'Get in touch with Cariox Technologies for industrial coding, inspe
                         @csrf
                         @include('website.partials.spam-guard')
                         <div class="formGroup">
-                            <input type="text" name="name" placeholder="Name" value="{{ old('name') }}">
+                            <input type="text" name="name" placeholder="Name" autocomplete="name" value="{{ old('name') }}" required>
                             @error('name')
                                 <div style="color:#ff4040; font-size:0.85rem; margin-top:6px;">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="formGroup">
-                            <input type="email" name="email" placeholder="Email" value="{{ old('email') }}">
+                            <input type="email" name="email" placeholder="Email" autocomplete="email" value="{{ old('email') }}" required>
                             @error('email')
                                 <div style="color:#ff4040; font-size:0.85rem; margin-top:6px;">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="formGroup">
-                            <input type="tel" name="phone" placeholder="Phone" class="phone_number" value="{{ old('phone') }}">
+                            <input type="tel" name="phone" placeholder="Phone" class="phone_number" autocomplete="tel" value="{{ old('phone') }}" required>
                             @error('phone')
                                 <div style="color:#ff4040; font-size:0.85rem; margin-top:6px;">{{ $message }}</div>
                             @enderror
@@ -74,13 +74,13 @@ $page_desc = 'Get in touch with Cariox Technologies for industrial coding, inspe
                             @enderror
                         </div>
                         <div class="formGroup">
-                            <textarea name="message" rows="6" placeholder="Message">{{ old('message') }}</textarea>
+                            <textarea name="message" rows="6" placeholder="Message" required>{{ old('message') }}</textarea>
                             @error('message')
                                 <div style="color:#ff4040; font-size:0.85rem; margin-top:6px;">{{ $message }}</div>
                             @enderror
                         </div>
                         <div class="contact-page__form-actions">
-                            <button type="submit" class="btn btn-gradient">Send Messages</button>
+                            <button type="submit" class="btn btn-gradient">Send Message</button>
                         </div>
                     </form>
                 </div>
