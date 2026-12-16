@@ -9,6 +9,7 @@ class SiteSetting extends Model
     protected $fillable = [
         'company_name',
         'official_email',
+        'notification_emails',
         'official_phone',
         'official_whatsapp',
         'logo',
@@ -32,6 +33,17 @@ class SiteSetting extends Model
     ];
 
     protected $appends = ['logo_url', 'favicon_url'];
+
+    /**
+     * Addresses that receive website form submissions, from the comma-separated setting.
+     */
+    public function notificationEmailList(): array
+    {
+        return array_values(array_filter(
+            array_map('trim', preg_split('/[,;\s]+/', (string) $this->notification_emails)),
+            fn ($email) => filter_var($email, FILTER_VALIDATE_EMAIL)
+        ));
+    }
 
     public function getLogoUrlAttribute(): ?string
     {
