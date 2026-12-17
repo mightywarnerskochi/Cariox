@@ -167,9 +167,19 @@
                         </button>
                     </div>
                     <ul class="mobile-sub-menu">
+                        @php $multiCat = $globalCategories->count() > 1; @endphp
                         @foreach($globalCategories as $cat)
-                        <li class="mobile-mega-group">
-                            <h4 class="mobile-mega-title"><a href="{{ route('product-category', $cat->slug) }}">{{ $cat->name }}</a></h4>
+                        <li class="mobile-mega-group {{ $multiCat ? 'is-collapsible' : '' }}">
+                            <div class="mobile-mega-head">
+                                <h4 class="mobile-mega-title"><a href="{{ route('product-category', $cat->slug) }}">{{ $cat->name }}</a></h4>
+                                @if($multiCat)
+                                <button class="mobile-mega-toggle" type="button" aria-label="Toggle {{ $cat->name }}" aria-expanded="false">
+                                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                                @endif
+                            </div>
                             <ul>
                                 @if($cat->products->count() > 0)
                                     @foreach($cat->products as $product)

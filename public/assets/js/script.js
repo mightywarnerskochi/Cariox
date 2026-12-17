@@ -1073,6 +1073,21 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Category accordions inside the Products sub-menu
+  document.querySelectorAll('.mobile-mega-toggle').forEach(btn => {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const group = this.closest('.mobile-mega-group');
+      const isOpen = group.classList.toggle('open');
+      this.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      const subMenu = this.closest('.mobile-sub-menu');
+      if (subMenu && subMenu.classList.contains('open')) {
+        subMenu.style.maxHeight = subMenu.scrollHeight + "px";
+      }
+    });
+  });
 });
 
 

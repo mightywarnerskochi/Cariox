@@ -10083,6 +10083,35 @@ p {
   color: #F14448;
 }
 
+/* Mobile products menu: collapsible categories (only when more than one) */
+.mobile_left_menu .mobile-mega-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mobile_left_menu .mobile-mega-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(241, 68, 72, 0.1);
+  color: #F14448;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.mobile_left_menu .mobile-mega-group.is-collapsible.open > .mobile-mega-head .mobile-mega-toggle {
+  transform: rotate(180deg);
+}
+.mobile_left_menu .offcanvas-body nav li .mobile-sub-menu .mobile-mega-group.is-collapsible > ul {
+  display: none;
+}
+.mobile_left_menu .offcanvas-body nav li .mobile-sub-menu .mobile-mega-group.is-collapsible.open > ul {
+  display: block;
+}
+
 /* Mobile "Filters" button on the products page */
 .product-filter-btn {
   display: inline-flex;

@@ -65,7 +65,7 @@
                 <div class="head  mx-auto">
                     <h2 class="title">Products in {{ $category->name }}</h2>
                 </div>
-                <div class="major-products-slider">
+                <div class="category-products-slider">
                     @foreach($products as $p)
                     <article class="product-catalog-card">
                         <div class="product-catalog-card__image">
@@ -163,12 +163,22 @@
 .btn-card-gradient { background: linear-gradient(90deg, #F04149 0%, #FF9700 100%); color: #fff; }
 .btn-card-whatsapp { border: 1px solid #25D366; color: #25D366; }
 
+/* Equal-size cards */
+.category-products-slider .slick-track { display: flex !important; }
+.category-products-slider .slick-slide { height: auto; display: flex; }
+.category-products-slider .slick-slide > div { width: 100%; display: flex; }
+.category-products-slider .slick-list { padding: 20px 0 6px; }
+.category-products-slider .product-catalog-card { width: 100%; height: auto; min-height: 0; flex: 1; margin-top: 0; margin-bottom: 0; }
+.category-products-slider .product-catalog-card__content { display: flex; flex-direction: column; flex: 1; }
+.category-products-slider .product-catalog-card__content .sub-title { flex: 1; }
+.category-products-slider .product-catalog-card__content h3 { min-height: 2.6em; }
+
 /* Slick Dots Styling */
-.major-products-slider .slick-dots { position: relative; bottom: -40px; list-style: none; display: flex !important; justify-content: center; gap: 8px; padding: 0; }
-.major-products-slider .slick-dots li { margin: 0; width: 20px; height: 8px; }
-.major-products-slider .slick-dots li button { width: 100%; height: 100%; padding: 0; border-radius: 10px; background: #E4E8ED; border: none; text-indent: -9999px; }
-.major-products-slider .slick-dots li.slick-active { width: 40px; }
-.major-products-slider .slick-dots li.slick-active button { background: #5E47C6; }
+.category-products-slider .slick-dots { position: relative; bottom: -40px; list-style: none; display: flex !important; justify-content: center; gap: 8px; padding: 0; }
+.category-products-slider .slick-dots li { margin: 0; width: 20px; height: 8px; }
+.category-products-slider .slick-dots li button { width: 100%; height: 100%; padding: 0; border-radius: 10px; background: #E4E8ED; border: none; text-indent: -9999px; }
+.category-products-slider .slick-dots li.slick-active { width: 40px; }
+.category-products-slider .slick-dots li.slick-active button { background: #5E47C6; }
 
 @media (max-width: 768px) {
     .product-info__header { flex-direction: column; align-items: flex-start; gap: 15px; }
@@ -180,7 +190,7 @@
 @push('scripts')
 <script>
 $(document).ready(function(){
-    var $catSlider = $('.major-products-slider');
+    var $catSlider = $('.category-products-slider');
     if ($catSlider.length && $catSlider.children().length > 0) {
         $catSlider.slick({
             slidesToShow: 4,
