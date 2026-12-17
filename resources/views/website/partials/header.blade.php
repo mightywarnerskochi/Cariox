@@ -21,7 +21,7 @@
                             <div class="mega-menu-grid" style="--mega-cols: {{ max(1, min($globalCategories->count(), 5)) }}">
                                 @foreach($globalCategories as $cat)
                                 <div class="mega-menu-col">
-                                    <h4 class="mega-menu-title">{{ $cat->name }}</h4>
+                                    <h4 class="mega-menu-title"><a href="{{ route('product-category', $cat->slug) }}">{{ $cat->name }}</a></h4>
                                     <ul>
                                         @if($cat->products->count() > 0)
                                             @foreach($cat->products as $product)

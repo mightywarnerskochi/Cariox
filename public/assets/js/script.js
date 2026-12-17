@@ -876,7 +876,7 @@ window.addEventListener("resize", () => {
     var sortDrawer = document.getElementById('productSortDrawer');
     var overlayEl = document.getElementById('productSidebarOverlay');
 
-    if (!filterDrawer || !sortDrawer || !overlayEl) return;
+    if (!filterDrawer || !overlayEl) return;
 
     // Handle Filter Open
     if (filterBtn) {
@@ -888,7 +888,7 @@ window.addEventListener("resize", () => {
       document.body.style.overflow = 'hidden';
     }
     // Handle Sort Open
-    else if (sortBtn) {
+    else if (sortBtn && sortDrawer) {
       e.preventDefault();
       closeAll();
       sortDrawer.classList.add('is-open');
@@ -903,7 +903,7 @@ window.addEventListener("resize", () => {
 
     function closeAll() {
       filterDrawer.classList.remove('is-open');
-      sortDrawer.classList.remove('is-open');
+      if (sortDrawer) sortDrawer.classList.remove('is-open');
       overlayEl.classList.remove('is-visible');
       document.body.style.overflow = '';
 

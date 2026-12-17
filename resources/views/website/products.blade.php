@@ -43,9 +43,13 @@ $page_desc = 'Explore industrial coding, inspection, and packaging systems from 
 <section class="product-listing commonPadding-120">
     <div class="container-ctn">
         <div class="product-listing__layout justify-content-between">
+            <button type="button" class="product-filter-btn d-lg-none" id="productFilterToggle" aria-controls="productSidebarDrawer" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+                Filters
+            </button>
             <aside class="product-sidebar" id="productSidebarDrawer" aria-label="Product filters">
                 <form id="filterForm" action="{{ route('products') }}" method="GET">
-                    <button class="product-sidebar__close" id="productSidebarClose" aria-label="Close filters">
+                    <button type="button" class="product-sidebar__close" id="productSidebarClose" aria-label="Close filters">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none">
                             <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round" />

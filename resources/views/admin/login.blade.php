@@ -81,6 +81,20 @@
             color: var(--primary-color);
         }
 
+        .login-header h1.login-logo {
+            margin-bottom: 1rem;
+            line-height: 0;
+        }
+
+        .login-logo img {
+            display: inline-block;
+            max-width: 220px;
+            max-height: 72px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
         .login-header p {
             color: var(--text-muted);
             font-size: 0.875rem;
@@ -167,7 +181,13 @@
 
     <div class="login-container">
         <div class="login-header">
-            <h1>Admin Portal</h1>
+            @if($siteSettings && $siteSettings->logo)
+                <h1 class="login-logo">
+                    <img src="{{ Storage::url($siteSettings->logo) }}" alt="{{ $siteSettings->logo_alt_text ?: ($siteSettings->company_name ?? 'Cariox') }}">
+                </h1>
+            @else
+                <h1>Admin Portal</h1>
+            @endif
             <p>Welcome back! Please sign in to continue.</p>
         </div>
 

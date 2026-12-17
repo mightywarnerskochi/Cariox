@@ -149,7 +149,7 @@ $page_desc = '';
                                     </picture>
                                 @else
                                     <!-- Video Slide with Interaction -->
-                                    <video class="banner-slide-video" muted playsinline loop preload="auto" poster="{{ $item->thumbnail_path ? Storage::url($item->thumbnail_path) : '' }}">
+                                    <video class="banner-slide-video" muted playsinline loop preload="metadata" poster="{{ $item->thumbnail_path ? Storage::url($item->thumbnail_path) : '' }}">
                                         <source src="{{ Storage::url($item->file_path) }}" type="video/mp4">
                                     </video>
                                 @endif
@@ -157,7 +157,7 @@ $page_desc = '';
                             @endforeach
                         @else
                             <div class="banner-media-slide" data-type="video">
-                                <video class="banner-slide-video" muted playsinline loop preload="auto" poster="{{ asset('assets/images/home/banner/video-poster.jpg') }}">
+                                <video class="banner-slide-video" muted playsinline loop preload="metadata" poster="{{ asset('assets/images/home/banner/video-poster.jpg') }}">
                                     <source src="{{ asset('assets/video/video.mp4') }}" type="video/mp4">
                                 </video>
                             </div>

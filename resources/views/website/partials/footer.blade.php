@@ -134,8 +134,32 @@
                     </div>
                     <ul class="mobile-sub-menu">
                         @foreach($globalCategories as $cat)
-                        <li><a href="{{ route('product-category', $cat->slug) }}">{{ $cat->name }}</a></li>
+                        <li class="mobile-mega-group">
+                            <h4 class="mobile-mega-title"><a href="{{ route('product-category', $cat->slug) }}">{{ $cat->name }}</a></h4>
+                            <ul>
+                                @if($cat->products->count() > 0)
+                                    @foreach($cat->products as $product)
+                                        <li><a href="{{ route('product-detail', $product->slug) }}">{{ $product->product_title }}</a></li>
+                                    @endforeach
+                                @else
+                                    @foreach($cat->subcategories as $sub)
+                                        <li><a href="{{ route('products', ['category' => $cat->slug, 'subcategory' => $sub->slug]) }}">{{ $sub->name }}</a></li>
+                                    @endforeach
+                                    @if($cat->subcategories->count() == 0)
+                                        <li><a href="{{ route('product-category', $cat->slug) }}">View All</a></li>
+                                    @endif
+                                @endif
+                            </ul>
+                        </li>
                         @endforeach
+                        <li class="mobile-mega-all">
+                            <a href="{{ url('products') }}" class="view-all-link">
+                                <span>Discover All Products</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4.16669 10H15.8334M15.8334 10L10 4.16669M15.8334 10L10 15.8334" stroke="white" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </li>
                     </ul>
                 </li>
                 <li><a href="{{ url('services') }}">Services</a></li>
