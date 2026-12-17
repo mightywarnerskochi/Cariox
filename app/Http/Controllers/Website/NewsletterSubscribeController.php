@@ -5,12 +5,14 @@ namespace App\Http\Controllers\Website;
 use App\Http\Controllers\Controller;
 use App\Models\Newsletter;
 use Illuminate\Http\Request;
+use App\Rules\Recaptcha;
 
 class NewsletterSubscribeController extends Controller
 {
     public function subscribe(Request $request)
     {
         $validated = $request->validate([
+            'g-recaptcha-response' => [new Recaptcha('newsletter')],
             'email' => 'required|email|max:255',
         ]);
 

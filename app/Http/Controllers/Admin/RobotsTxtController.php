@@ -63,7 +63,7 @@ class RobotsTxtController extends Controller
             return back()->with('success', 'robots.txt already references a sitemap.');
         }
 
-        File::put($this->path(), $this->normalize(rtrim($content) . "\n\nSitemap: " . url('sitemap.xml')));
+        File::put($this->path(), $this->normalize(rtrim($content) . "\n\nSitemap: " . \App\Support\CanonicalUrl::root() . '/sitemap.xml'));
 
         return back()->with('success', 'Sitemap reference added to robots.txt.');
     }

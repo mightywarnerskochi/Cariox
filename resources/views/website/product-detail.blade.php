@@ -53,8 +53,9 @@
                             @endif
                     </div>
                     <button class="btn btn-gradient" data-bs-toggle="modal" data-bs-target="#siteEnquiryForm" data-product-name="{{ $product->product_title }}" data-product-id="{{ $product->id }}">Enquire Now</button>
-                    @if($product->brochure)
-                    <button class="btn-brochure" data-bs-toggle="modal" data-bs-target="#downloadBrochureForm" data-product-name="{{ $product->product_title }}" data-product-brochure="{{ $product->brochure }}">Download Brochure</button>
+                    @php $brochureFile = $product->brochure ?: optional($product->category)->brochure; @endphp
+                    @if($brochureFile)
+                    <button class="btn-brochure" data-bs-toggle="modal" data-bs-target="#downloadBrochureForm" data-product-name="{{ $product->product_title }}" data-product-brochure="{{ $brochureFile }}">Download Brochure</button>
                     @endif
                     @if($whatsappNumber)
                     <a href="https://wa.me/{{ $whatsappNumber }}?text=I am interested in {{ $product->product_title }}."

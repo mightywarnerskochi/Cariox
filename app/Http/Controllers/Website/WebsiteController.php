@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Website;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Rules\Recaptcha;
 
 use App\Models\HomeBannerContent;
 use App\Models\HomeBannerMedia;
@@ -28,6 +29,11 @@ use App\Models\SectionContent;
 
 class WebsiteController extends Controller
 {
+    private const MESSAGES = [
+        'phone.regex' => 'Please enter a valid phone number.',
+        'phone_number.regex' => 'Please enter a valid phone number.',
+    ];
+
     public function home()
     {
         $banner = HomeBannerContent::with(['trustedClients' => function($q) {
@@ -203,12 +209,13 @@ class WebsiteController extends Controller
     public function storeContact(Request $request)
     {
         $validated = $request->validate([
+            'g-recaptcha-response' => [new Recaptcha('contact')],
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
-            'phone' => 'required|string|max:50',
+            'phone' => 'required|string|max:50|regex:/^\+?(?:[\s\-()]*\d){7,15}[\s\-()]*$/',
             'company' => 'nullable|string|max:255',
             'message' => 'required|string',
-        ]);
+        ], self::MESSAGES);
 
         FormData::create([
             'name' => $validated['name'],
@@ -227,15 +234,16 @@ class WebsiteController extends Controller
     public function submitEnquiry(Request $request)
     {
         $validated = $request->validate([
+            'g-recaptcha-response' => [new Recaptcha('enquiry')],
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
-            'phone_number' => 'required|string|max:50',
+            'phone_number' => 'required|string|max:50|regex:/^\+?(?:[\s\-()]*\d){7,15}[\s\-()]*$/',
             'company' => 'nullable|string|max:255',
             'message' => 'required_unless:form_type,brochure|nullable|string',
             'product_id' => 'nullable|exists:products,id',
             'service_id' => 'nullable|exists:services,id',
             'form_type' => 'required|string',
-        ]);
+        ], self::MESSAGES);
 
         $productName = $request->product_name;
         if (!$productName) {
@@ -269,12 +277,13 @@ class WebsiteController extends Controller
     public function downloadBrochure(Request $request)
     {
         $validated = $request->validate([
+            'g-recaptcha-response' => [new Recaptcha('brochure')],
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
-            'phone_number' => 'required|string|max:50',
+            'phone_number' => 'required|string|max:50|regex:/^\+?(?:[\s\-()]*\d){7,15}[\s\-()]*$/',
             'product_name' => 'required|string',
             'brochure' => 'required|string'
-        ]);
+        ], self::MESSAGES);
 
         FormData::create([
             'name' => $validated['name'],

@@ -17,9 +17,10 @@
 
                         <p class="title" id="siteGeneralEnquiryFormLabel">General Enquiry</p>
 
-                        <form id="siteGeneralEnquiryFormValidation" action="{{ route('enquiry-submit') }}" method="post" enctype="multipart/form-data"
+                        <form id="siteGeneralEnquiryFormValidation" action="{{ route('enquiry-submit') }}" method="post" data-recaptcha="enquiry" enctype="multipart/form-data"
                             class="d-flex flex-wrap justify-content-between" novalidate>
                             @csrf
+                            @include('website.partials.spam-guard')
                             <input type="hidden" name="form_type" value="general">
                             <div class="formGroup col--6">
                                 <input type="text" id="name_general" name="name" placeholder="Name" autocomplete="name"
@@ -55,7 +56,7 @@
                             </div>
 
                             <div class="formGroup col-12">
-                                <textarea id="message_general" name="message" placeholder="Message" rows="6"></textarea>
+                                <textarea id="message_general" name="message" placeholder="Message" rows="6" required data-required-message="Please enter your message"></textarea>
                             </div>
 
                             <div class="d-flex buttonGroup p-0 w-100">

@@ -1,14 +1,15 @@
 @extends('website.layouts.app')
 
-@section('content')
-<?php
-$page_title = '404 - Page Not Found | Cariox';
-$page_desc = '';
+@section('title', 'Page Not Found | ' . ($siteSetting->company_name ?? 'Cariox'))
 
-?>
+@push('head')
+    <meta name="robots" content="noindex, follow">
+@endpush
+
+@section('content')
 
     <div class="inner-vector">
-        <picture><img src="{{ asset('assets/images/inner/inner-vector.png') }}" alt="About Us"></picture>
+        <picture><img src="{{ asset('assets/images/inner/inner-vector.png') }}" alt=""></picture>
     </div>
 <section class="inner-banner contact-banner">
     <div class="container-ctn w-100">
@@ -32,9 +33,8 @@ $page_desc = '';
             </div>
             <div class="col-lg-6 col-md-6">
                 <div class="content-404">
-                    <h2>Oops! i think we have something broken</h2>
-                    <p>Sorry, the page you are looking for does not exist. If you think something is
-                        broken, report a problem</p>
+                    <h1 class="h2">Sorry, we couldn't find that page</h1>
+                    <p>The page you are looking for doesn't exist or may have moved. If you followed a link on our site, please let us know so we can fix it.</p>
                     <div class="action-buttons d-flex flex-wrap gap-3 mt-4">
                         <a href="{{ url('/') }}" class="btn btn-gradient">Back to Home</a>
                         <a href="{{ url('contact') }}" class="btn btn-outline-custom">Contact Support</a>

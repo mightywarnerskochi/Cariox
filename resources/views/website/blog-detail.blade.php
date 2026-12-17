@@ -12,7 +12,7 @@ $page_desc = '';
 <section class="inner-banner services-banner">
     <div class="container-ctn w-100">
         <div class="content ">
-            <h1 class="title">Blogs</h1>
+            <div class="title h1 mb-2">Blogs</div>
             <nav class="breadcrumb" aria-label="Breadcrumb">
                 <a href="{{ url('/') }}">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">

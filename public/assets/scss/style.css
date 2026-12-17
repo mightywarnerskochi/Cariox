@@ -861,7 +861,7 @@ input[type=number] {
   color: #fff;
   transform: translateY(-2px);
 }
-/* Header "Request a Quote": hover uses the menu bar gradient instead of black */
+
 .header-btn:hover,
 .header-btn:focus-visible {
   background: linear-gradient(90deg, #FEB109 0%, #F14448 52.4%, #5B47C9 100%) border-box;
@@ -1326,6 +1326,7 @@ header nav ul li .dropdown-submenu {
   display: block;
 }
 header nav ul li .dropdown-submenu.category-mega-menu {
+  width: -moz-max-content !important;
   width: max-content !important;
   min-width: 300px !important;
   max-width: min(1250px, 100vw - 40px) !important;
@@ -4084,7 +4085,7 @@ footer li {
   position: absolute;
   width: 100%;
   height: 100%;
-  background: url(../images/home/services/bg.png) no-repeat;
+  background: url(../images/home/services/bg.webp) no-repeat;
   background-size: cover;
   top: 0;
   right: 0%;
@@ -4908,7 +4909,7 @@ footer li {
 .reason-for-choosing::before {
   width: 100%;
   height: 100%;
-  background: url(/assets/images/about/bg.png);
+  background: url(/assets/images/about/bg.webp);
   background-size: cover;
   background-repeat: no-repeat;
   top: 0;
@@ -6750,7 +6751,7 @@ footer li {
   height: clamp(350px, 20vw, 787px);
   bottom: 0;
   right: 0;
-  background: url(../images/services/bg.png) no-repeat center right;
+  background: url(../images/services/bg.webp) no-repeat center right;
   filter: blur(10px);
   background-size: cover;
   z-index: -1;
@@ -8134,7 +8135,7 @@ footer li {
   top: -50%;
   width: 100%;
   height: 100%;
-  background: url(../images/products/bg.png);
+  background: url(../images/products/bg.webp);
   background-size: cover;
   z-index: -1;
   background-position: center;
@@ -8418,7 +8419,7 @@ footer li {
   top: 68%;
   transform: translateY(-50%);
   right: 0;
-  background: url(../images/services/bg.png) no-repeat center right;
+  background: url(../images/services/bg.webp) no-repeat center right;
   filter: blur(10px);
   background-size: cover;
   z-index: -1;
@@ -9124,7 +9125,7 @@ footer li {
   top: 40%;
   width: 100%;
   height: 40%;
-  background: url(../images/blogs/bg.png);
+  background: url(../images/blogs/bg.webp);
   background-size: cover;
   z-index: -1;
   background-position: center;
@@ -9759,6 +9760,46 @@ footer li {
   padding-left: 95px !important;
 }
 
+/* Country-code dropdown: sit above the fields that follow it, fit inside the popup, no sideways scroll */
+.formGroup:has(.iti__country-list:not(.iti__hide)) {
+  z-index: 20 !important;
+}
+
+.iti .iti__country-list {
+  z-index: 30;
+  width: -moz-max-content;
+  width: max-content;
+  min-width: 300px;
+  max-width: min(360px, 100vw - 48px);
+  max-height: 220px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  white-space: nowrap;
+  background: #fff;
+}
+
+.iti .iti__country-list .iti__country {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+}
+
+.iti .iti__country-list .iti__country .iti__country-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iti .iti__country-list .iti__flag-box {
+  flex: none;
+  margin-right: 0;
+}
+
+.iti .iti__country-list .iti__dial-code {
+  flex: none;
+  margin-left: auto;
+}
+
 h1,
 .h1,
 h2,
@@ -10165,3 +10206,4 @@ p {
   right: 14px;
   flex-shrink: 0;
 }
+

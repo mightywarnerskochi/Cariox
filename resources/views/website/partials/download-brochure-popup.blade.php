@@ -18,9 +18,10 @@
                         <p class="title" id="downloadBrochureFormLabel" style="margin-bottom:5px;">Complete Form to Download</p>
                         <p style="font-size: 14px; color: #666; margin-bottom: 20px;">Fill up the form and download brochure</p>
 
-                        <form id="downloadBrochureFormValidation" action="{{ route('brochure.download') }}" method="post" enctype="multipart/form-data"
+                        <form id="downloadBrochureFormValidation" action="{{ route('brochure.download') }}" method="post" data-validate enctype="multipart/form-data"
                             class="d-flex flex-wrap justify-content-between" novalidate>
                             @csrf
+                            @include('website.partials.spam-guard')
                             <input type="hidden" name="product_name" id="brochure_product_name" value="{{ $product->product_title ?? '' }}">
                             <input type="hidden" name="brochure" id="brochure_file_path" value="{{ $product->brochure ?? '' }}">
                             <div class="formGroup col--6">
@@ -84,11 +85,12 @@ $(document).ready(function() {
         let originalText = $btn.text();
         
         $btn.text('Processing...').prop('disabled', true);
-        
+
+        window.getRecaptchaToken('brochure').catch(function () { return ''; }).then(function (token) {
         $.ajax({
             url: $form.attr('action'),
             method: 'POST',
-            data: $form.serialize(),
+            data: $form.serialize() + '&' + $.param({ 'g-recaptcha-response': token }),
             success: function(response) {
                 if (response.success && response.file_url) {
                     // Trigger download
@@ -118,6 +120,7 @@ $(document).ready(function() {
                 }
                 $btn.text(originalText).prop('disabled', false);
             }
+        });
         });
     });
 });

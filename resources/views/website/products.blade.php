@@ -1,6 +1,22 @@
 @extends('website.layouts.app')
 
 @section('content')
+@push('head')
+<style>
+    .product-filter-toggle {
+        display: inline-flex; align-items: center; gap: 8px;
+        margin-bottom: 16px; padding: 10px 18px;
+        border: 1px solid #e2e8f0; border-radius: 50px; background: #fff;
+        font-size: 15px; font-weight: 500; color: #0f1423; cursor: pointer;
+    }
+    .product-filter-toggle:active { background: #f1f5f9; }
+    .product-filter-toggle__count {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
+        background: #F14448; color: #fff; font-size: 12px;
+    }
+</style>
+@endpush
 <?php
 $page_title = 'Products | Cariox';
 $page_desc = 'Explore industrial coding, inspection, and packaging systems from Cariox Technologies.';
@@ -153,6 +169,13 @@ $page_desc = 'Explore industrial coding, inspection, and packaging systems from 
             </aside>
 
             <div class="product-catalog">
+                {{-- Phones/tablets: the filter sidebar is a drawer, opened from here --}}
+                <button type="button" id="productFilterToggle" class="product-filter-toggle d-lg-none" aria-controls="productSidebarDrawer" aria-expanded="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    Filters
+                    @php $activeFilters = collect(request()->only(['category', 'subcategory', 'product', 'brand']))->flatten()->filter()->count(); @endphp
+                    @if($activeFilters)<span class="product-filter-toggle__count">{{ $activeFilters }}</span>@endif
+                </button>
                 <div class="product-catalog__grid" id="productGrid">
                     @include('website.partials.product-item', ['products' => $products])
                 </div>

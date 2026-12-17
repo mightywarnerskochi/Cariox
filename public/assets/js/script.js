@@ -63,10 +63,8 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     }, { threshold: 0.4 });
 
-    counterEls.forEach((el) => {
-      el.textContent = '0';
-      counterObserver.observe(el);
-    });
+    // The real number stays in the HTML (crawlers, no-JS, slow scripts); it only counts up once visible.
+    counterEls.forEach((el) => counterObserver.observe(el));
   }
 
 });
@@ -891,6 +889,7 @@ window.addEventListener("resize", () => {
     else if (sortBtn && sortDrawer) {
       e.preventDefault();
       closeAll();
+      if (!sortDrawer) return;
       sortDrawer.classList.add('is-open');
       overlayEl.classList.add('is-visible');
       sortBtn.setAttribute('aria-expanded', 'true');

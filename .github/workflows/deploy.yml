@@ -2,46 +2,89 @@ name: Deploy to cPanel
 
 on:
   workflow_dispatch:
+    inputs:
+      composer_install:
+        description: 'Composer install (PHP packages)'
+        type: boolean
+        default: true
+      migrate:
+        description: 'Run database migrations'
+        type: boolean
+        default: true
+      clear_cache:
+        description: 'Clear caches and rebuild sitemap'
+        type: boolean
+        default: true
+
+# One deploy at a time
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
 
 jobs:
-  ftp-deploy:
-    name: Upload files via FTP
+  ssh-deploy:
+    name: Deploy over SSH
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 20
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
-
-      # FTP-Deploy-Action requires non-empty `server`. Set in GitHub:
-      # Settings → Secrets and variables → Actions → Secrets (or Variables):
-      #   FTP_HOST or FTP_SERVER — hostname or IP of your FTP server
-      #   FTP_USERNAME, FTP_PASSWORD — FTP credentials
-      - name: Require FTP server hostname
-        env:
-          FTP_SERVER_VALUE: ${{ secrets.FTP_HOST || secrets.FTP_SERVER || vars.FTP_HOST }}
-        run: |
-          if [ -z "$FTP_SERVER_VALUE" ]; then
-            echo "::error::No FTP host configured. Add repository secret FTP_HOST or FTP_SERVER (or variable FTP_HOST) with your FTP server hostname."
-            exit 1
-          fi
-
-      - name: Deploy Laravel app to cariox
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+      # Repository secrets (Settings → Secrets and variables → Actions):
+      #   SSH_HOST        carioxtech.com
+      #   SSH_USERNAME    carioxtech
+      #   SSH_PRIVATE_KEY the private key text (whole thing, BEGIN…END lines included)
+      #   SSH_PASSPHRASE  the key password, if the key has one (cPanel-generated keys do)
+      #   SSH_PORT        optional, defaults to 22
+      - name: Pull, install and refresh on the server
+        uses: appleboy/ssh-action@v1.2.0
         with:
-          server: ${{ secrets.FTP_HOST || secrets.FTP_SERVER || vars.FTP_HOST }}
-          username: ${{ secrets.FTP_USERNAME || vars.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD || vars.FTP_PASSWORD }}
-          protocol: ftp
-          server-dir: ./
-          local-dir: ./
-          exclude: |
-            **/.git*
-            **/.github*
-            **/node_modules/**
-            **/tests/**
-            **/.env
-            **/storage/logs/**
-      
-          dangerous-clean-slate: false
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          passphrase: ${{ secrets.SSH_PASSPHRASE }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          command_timeout: 15m
+          script_stop: true
+          script: |
+            set -e
+            APP_DIR=/home/carioxtech/cariox
+            cd "$APP_DIR"
 
+            # public/index.php stays in git but is never deployed: the server keeps its own copy
+            KEEP_INDEX="$HOME/.deploy-keep-index.php"
+            if [ -f public/index.php ]; then cp -p public/index.php "$KEEP_INDEX"; fi
+
+            # These files are rebuilt on the server from live content; drop local copies so the pull never conflicts
+            git checkout -- public/sitemap.xml public/llms.txt public/index.php 2>/dev/null || true
+            git pull --ff-only origin main
+            echo "Deployed commit: $(git log -1 --format='%h %s')"
+
+            # Put the server's copy back (only rewritten when it differs, so its date doesn't change)
+            if [ -f "$KEEP_INDEX" ]; then
+              cmp -s "$KEEP_INDEX" public/index.php || cp -p "$KEEP_INDEX" public/index.php
+              echo "Kept the server's public/index.php"
+            fi
+
+            if [ "${{ inputs.composer_install }}" = "true" ]; then
+              # cPanel puts Composer in different places depending on the server
+              COMPOSER=$(command -v composer || ls /opt/cpanel/composer/bin/composer 2>/dev/null || true)
+              if [ -z "$COMPOSER" ]; then
+                curl -sS https://getcomposer.org/installer | php -- --install-dir="$HOME" --filename=composer.phar
+                COMPOSER="php $HOME/composer.phar"
+              fi
+              $COMPOSER install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+            else
+              echo "Skipped: composer install"
+            fi
+
+            if [ "${{ inputs.migrate }}" = "true" ]; then
+              php artisan migrate --force
+            else
+              echo "Skipped: migrations"
+            fi
+
+            if [ "${{ inputs.clear_cache }}" = "true" ]; then
+              php artisan optimize:clear
+              php artisan sitemap:generate
+            else
+              echo "Skipped: cache clear"
+            fi
