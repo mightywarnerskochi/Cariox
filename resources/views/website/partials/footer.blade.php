@@ -108,14 +108,6 @@
                     Copyright © {{ date('Y') }} Cariox. All Rights Reserved. Designed by
                     <a href="https://mightywarner.ae/" target="_blank">Mighty Warners Technology</a>
                 </p>
-                @if (\App\Rules\Recaptcha::enabled())
-                    {{-- Required by Google when the reCAPTCHA badge is hidden --}}
-                    <p class="recaptcha-notice" style="font-size: 12px; opacity: .75; margin: 6px 0 0;">
-                        This site is protected by reCAPTCHA and the Google
-                        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="display: inline; font-size: inherit;">Privacy Policy</a> and
-                        <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="display: inline; font-size: inherit;">Terms of Service</a> apply.
-                    </p>
-                @endif
             </div>
             <!-- {!! $siteSetting->copyright !!} -->
             @php
