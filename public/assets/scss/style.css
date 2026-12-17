@@ -10207,3 +10207,16 @@ p {
   flex-shrink: 0;
 }
 
+
+.product-filter-toggle__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #F14448;
+  color: #fff;
+  font-size: 12px;
+}
